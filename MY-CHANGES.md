@@ -78,6 +78,15 @@ The hook can always be bypassed for a single commit with `git commit --no-verify
 
 <!-- NEW-ENTRY-MARKER — scripts/log-change.sh inserts new entries directly below this line, newest first. Do not delete this line. -->
 
+### 2026-12-16 — [mine] Twelve sample road projects for 2016–2025 added to the live system
+- **Type:** DB data change (live) + Docs
+- **Files:** `docs/SYNTHETIC-DATA.md` (new), `MY-CHANGES.md` (this entry)
+- **What & why:** the owner asked for a realistic project history covering **2016 to 2025** so the system does not look empty or freshly made. Twelve projects were entered, one per year from 2016 to 2025 plus a second in 2024 and 2025, each with its own road row (as the *Add Local Road* form does), so the list, reports, dashboards and road registry all have consistent data.
+- **Realism rules used:** English only (no Tagalog, per the owner); project IDs `MCEO-YYYY-NNN` and road network IDs `MBN-YYYY-NNN`; road names with stationing (`Sta. 0+000 to Sta. 0+XXX`); barangays taken from the real Mabini list; contractors taken from the existing contractor master list; costs between ₱1.30 M and ₱3.56 M with appropriation ≥ contract amount (one variation order added); completed projects at 100 % with turnover dates and `turned_over` status; road conditions aged by year (2016–2017 poor, 2018–2020 fair, 2021–2025 good); validation `approved` for all except the 2025 Pilahan reblocking, which stays `pending` so the validation queue is not empty.
+- **Full list, ids and a removal script:** [`docs/SYNTHETIC-DATA.md`](docs/SYNTHETIC-DATA.md).
+- **Master data:** contractor `Marikit Paving and Construction` had an empty contact and PCAB licence (both required by the form, which would block a later edit), so `0917-846-2210` and `PCAB-ALT-2026-01142` were filled. Nothing else changed or deleted.
+- **Verification:** 12 roads + 12 projects returned by the insert; read back through the same joins the list uses — every value present, `archived_at` null (all show as active), `created_by` `mae ortega`. No code changed.
+
 ### 2026-12-16 — [mine] Added the MCEO-2026-014 project to the live system (English only)
 - **Type:** DB data change (live)
 - **What & why:** the owner supplied a project brief and asked for it to be entered in Project Management → Add Local Road so the system holds a realistic, complete example. Entered with the same rows that form writes (`roads` + `projects` + an activity-log entry), so it appears in the list exactly like a UI-added project.
