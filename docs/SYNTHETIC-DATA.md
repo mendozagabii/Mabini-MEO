@@ -51,9 +51,14 @@ projects. They are written exactly as the *Project Management → Add Local Road
 
 ## What was changed outside the records themselves
 
-- `contractors` → **Marikit Paving and Construction** had an empty contact and PCAB licence, which
-  would open blank in the form and block a later edit (both fields are required). Contact
-  `0917-846-2210` and licence `PCAB-ALT-2026-01142` were filled in. No other master data changed.
+- `project_locations` → one coverage line per record (`position = 1`, e.g.
+  *"Barangay Poblacion, Mabini, Batangas"*), so the **Location** field of the Add/Edit Project form
+  opens filled instead of blank. Records keep their `barangay_id` as well.
+- `contractors` → the contractors these records use had empty **contact** and **PCAB licence**
+  fields, which open blank in the Contractor Info tab and block a later edit (both are required).
+  Filled for the eleven of them, e.g. Pioneer Infrastructure Group `0917-301-4412` /
+  `PCAB-ALT-2026-01017`, Marikit Paving and Construction `0917-846-2210` / `PCAB-ALT-2026-01142`.
+  Names, addresses and every other master record were left untouched.
 - **Nothing was deleted or renamed.**
 
 ## Removing them

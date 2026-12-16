@@ -78,6 +78,15 @@ The hook can always be bypassed for a single commit with `git commit --no-verify
 
 <!-- NEW-ENTRY-MARKER — scripts/log-change.sh inserts new entries directly below this line, newest first. Do not delete this line. -->
 
+### 2026-12-16 — [mine] Completed the sample records for the current Add Local Road form
+- **Type:** DB data change (live) + Docs
+- **Files:** `docs/SYNTHETIC-DATA.md`, `MY-CHANGES.md` (this entry)
+- **What & why:** the owner opened *Add Local Road* on the deployed build and the records looked incomplete. The deployed build is one commit newer than this branch (`origin/main` 27f507b, the multi-location form), and its form reads two things these records did not have: **coverage location lines** from `project_locations` and **contractor contact / PCAB licence**. Both are now filled, so every tab of the form opens populated.
+- **Locations:** one line per record (`position = 1`), e.g. "Barangay Poblacion, Mabini, Batangas" — 13 lines added; the app joins them into the Location box and falls back to the barangay name, so nothing regressed anywhere else.
+- **Contractors:** contact number and PCAB licence filled for the eleven contractors these records use (they were empty for all of them, which would open blank and block an edit). Names and addresses untouched.
+- **Verified:** all 13 records read back with location, contractor contact + licence, road name / network id / condition, start, target and actual completion dates, funding source, appropriation and contract amount.
+- **Status:** ✅ Kept
+
 ### 2026-12-16 — [mine] Twelve sample road projects for 2016–2025 added to the live system
 - **Type:** DB data change (live) + Docs
 - **Files:** `docs/SYNTHETIC-DATA.md` (new), `MY-CHANGES.md` (this entry)
