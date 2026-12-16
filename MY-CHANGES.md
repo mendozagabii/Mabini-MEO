@@ -78,6 +78,16 @@ The hook can always be bypassed for a single commit with `git commit --no-verify
 
 <!-- NEW-ENTRY-MARKER — scripts/log-change.sh inserts new entries directly below this line, newest first. Do not delete this line. -->
 
+### 2026-12-16 — [mine] Added a synthetic project record (MCEO-2026-014) to the live system
+- **Type:** DB data change (live)
+- **What & why:** the owner supplied a synthetic project brief (screenshot) and asked for it to be entered into Project Management → Add Local Road so the system shows a realistic, complete example. Entered with the same rows that form writes (`roads` + `projects` + an activity-log entry), so it appears in the list exactly like a project added through the UI.
+- **Data inserted:** project **"Concrete Road Reblocking at Barangay Anilao Proper, Mabini, Batangas (Pagkukumpuning Sementadong Kalsada)"** — project id `ed7f6fb9-7f3d-4792-9a6d-d98a2cf54340`; road "Anilao Proper Barangay Road" (`MBN-AR-2026-014`), barangay **Anilao Proper**, category **Barangay Road**, contractor **Marikit Paving and Construction**; 60 m × 3 m × 0.20 m (0.060 km × 3 m), condition **Bad**, last inspection 2026-11-11.
+- **Schedule & money:** started 2026-12-01, target completion 2027-01-15, status `on_track`, **35 %** complete, appropriation / contracted / adjusted cost all **₱650,000.00**, source of funds "20% Municipal Development Fund (NTA), FY 2026", validation `pending`. No completion or turnover date — the work is ongoing.
+- **Master data touched:** contractor `Marikit Paving and Construction` had empty contact and PCAB fields, which would have opened as blank (and blocks a later edit — both are required in the form), so its contact (`0917-846-2210`) and PCAB licence (`PCAB-ALT-2026-01142`) were filled. Nothing else was changed or deleted.
+- **Recorded as synthetic:** the activity-log entry reads "… (MCEO-2026-014, synthetic record)" and the project description carries the same project id, so the record stays identifiable as sample data.
+- **Not added:** the site inspection dated 2026-11-11 (Inspection Module) and the ₱650,000 budget breakdown by line item are described inside the project description only — say the word if they should exist as real inspection/budget records.
+- **Verification:** read back through the same joins the list uses — all values present, `archived_at` null (so it shows as active), created_by `mae ortega`. No code changed; no build needed.
+
 ### 2026-11-10 — [mine] Undo multi-barangay location task
 - **What & why:** Reverted the location filter, persistence guard, tests and unapplied migration at the user's request. Earlier currency and save-progress changes remain intact.
 - **Verification:** 42 local tests and TypeScript passed. The location migration was never applied; no database changes were made.
